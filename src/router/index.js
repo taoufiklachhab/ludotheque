@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import CatalogueView from "../views/CatalogueView.vue";
 import ConnexionView from "../views/ConnexionView.vue";
 import InscriptionView from "../views/InscriptionView.vue";
+import JeuDetailView from '../views/JeuDetailView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -20,6 +21,10 @@ const router = createRouter({
       path: "/inscription",
       name: "inscription",
       component: InscriptionView,
+    },
+    { path: "/jeux/:id",
+      name: "jeu-detail", 
+      component: JeuDetailView, 
     },
   ],
 });

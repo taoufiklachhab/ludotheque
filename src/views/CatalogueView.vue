@@ -10,17 +10,25 @@ import { useRouter } from 'vue-router'
 const jeuxStore = useJeuxStore()
 const authStore = useAuthStore()
 const router = useRouter()
+const empruntsStore = useEmpruntsStore()
 
 onMounted(() => {
   jeuxStore.chargerJeux()
 })
 
-function emprunter(jeu) {
+// Fonction corrigée pour faire l'emprunt réel
+async function emprunter(jeu) {
   if (!authStore.estConnecte) {
     router.push('/connexion')
     return
   }
-  console.log('Emprunter le jeu:', jeu.titre)
+  try {
+    await empruntsStore.emprunter(jeu._id)
+    alert("Emprunt réussi !")
+    jeuxStore.chargerJeux() // Rafraîchit la liste pour voir la dispo mise à jour
+  } catch (e) {
+    alert(empruntsStore.erreur || "Erreur lors de l'emprunt")
+  }
 }
 </script>
 
