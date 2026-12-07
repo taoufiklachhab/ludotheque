@@ -23,10 +23,17 @@ export async function apiFetch(endpoint, options = {}) {
 
   const data = await response.json();
 
-  if (!response.ok) {
+ if (!response.ok) {
     const error = new Error(data.message || "Erreur serveur");
     error.status = response.status;
     error.errors = data.errors || null;
+
+    if (response.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.href = "/connexion";
+    }
+
     throw error;
   }
 
