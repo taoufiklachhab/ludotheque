@@ -7,14 +7,12 @@ const props = defineProps({
 
 const emit = defineEmits(['prolonger', 'retourner'])
 
-// Calcul des jours restants ou de retard
 const joursInfo = computed(() => {
   if (props.emprunt.statut === 'retourne') return null
   
   const aujourdhui = new Date()
   const datePrevue = new Date(props.emprunt.date_retour_prevue)
   
-  // Différence en jours
   const diffTemps = datePrevue - aujourdhui
   const diffJours = Math.ceil(diffTemps / (1000 * 60 * 60 * 24))
   
@@ -24,7 +22,6 @@ const joursInfo = computed(() => {
   return { texte: `${diffJours} jour(s) restant(s)`, classe: 'text-green-600' }
 })
 
-// Détermine si le bouton "Prolonger" doit être désactivé
 const peutProlonger = computed(() => {
   return props.emprunt.statut === 'en_cours' && !props.emprunt.prolonge
 })

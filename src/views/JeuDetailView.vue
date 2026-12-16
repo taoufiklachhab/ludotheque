@@ -22,11 +22,9 @@ async function chargerJeu(id) {
   dejaEmprunte.value = false
   
   try {
-    // On récupère le jeu
     const data = await apiFetch(`/api/jeux/${id}`)
     jeu.value = data
 
-    // Si l'utilisateur est connecté, on vérifie s'il a déjà emprunté ce jeu
     if (authStore.estConnecte) {
       await empruntsStore.chargerEmprunts()
       dejaEmprunte.value = empruntsStore.emprunts.some(
@@ -40,12 +38,10 @@ async function chargerJeu(id) {
   }
 }
 
-// Au montage, on charge le jeu
 onMounted(() => {
   chargerJeu(route.params.id)
 })
 
-// LE PIÈGE DU COURS : Si l'ID change dans l'URL, on recharge !
 watch(() => route.params.id, (nouvelId) => {
   if (nouvelId) chargerJeu(nouvelId)
 })
@@ -57,11 +53,9 @@ async function emprunter() {
   }
   try {
     await empruntsStore.emprunter(jeu.value._id)
-    // On recharge le jeu pour mettre à jour la disponibilité
     chargerJeu(jeu.value._id) 
     alert("Emprunt réussi !")
   } catch (e) {
-    // L'erreur est déjà gérée dans le store (409, etc.)
   }
 }
 </script>

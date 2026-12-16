@@ -10,13 +10,11 @@ onMounted(() => {
   empruntsStore.chargerEmprunts()
 })
 
-// Filtrage local
 const empruntsFiltres = computed(() => {
   if (filtre.value === 'tous') return empruntsStore.emprunts
   return empruntsStore.emprunts.filter(e => e.statut === filtre.value)
 })
 
-// Compter les emprunts en cours (en_cours + en_retard)
 const empruntsEnCours = computed(() => {
   return empruntsStore.emprunts.filter(e => e.statut === 'en_cours' || e.statut === 'en_retard').length
 })

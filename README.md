@@ -22,3 +22,6 @@ Application Frontend Vue.js 3 pour la gestion d'une ludothèque en ligne.
 ```bash
    npm run dev
    ```
+## Documentation de l'API (Postman)
+L'URL de la documentation Postman publiée est : https://taoufiklachhab.docs.buildwithfern.com
+
